@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrantWatch: are grant and project promises being kept?</title>
+<meta name="description" content="A public registry of grant and project promises, checked by GenLayer validators: CONFIRMED, CONTRADICTED, or UNVERIFIABLE.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div>
+    <p class="kicker">Public promise registry</p>
+    <h1>GrantWatch</h1>
+    <p class="tagline">Projects make promises in public. GrantWatch records them with their source, then GenLayer validators fetch the evidence and reach consensus: <strong>CONFIRMED</strong>, <strong>CONTRADICTED</strong>, or <strong>UNVERIFIABLE</strong>.</p>
+  </div>
+  <span id="mode-badge" class="badge">Demo mode</span>
+</header>
+
+<p id="demo-banner" class="banner" role="note">
+  Demo mode: the claims below are sample data stored only in this browser, and
+  the Check button produces a locally simulated verdict. No validators have run.
+  Deploy the contract in GenLayer Studio and set its address in
+  <code>frontend/config.js</code> for live checks on GenLayer Studionet (chain 61999).
+</p>
+
+<section class="stats" id="stats" aria-label="Registry statistics"></section>
+
+<main>
+  <section class="card watchlist" aria-labelledby="watchlist-heading">
+    <div class="list-head">
+      <h2 id="watchlist-heading">Watchlist</h2>
+      <div class="filters">
+        <label class="visually-hidden" for="search">Search project or promise</label>
+        <input id="search" type="search" placeholder="Search project or promise">
+        <label class="visually-hidden" for="verdict-filter">Filter by verdict</label>
+        <select id="verdict-filter">
+          <option value="ALL">All verdicts</option>
+          <option>UNCHECKED</option>
+          <option>CONFIRMED</option>
+          <option>CONTRADICTED</option>
+          <option>UNVERIFIABLE</option>
+        </select>
+        <label class="visually-hidden" for="category-filter">Filter by category</label>
+        <select id="category-filter">
+          <option value="ALL">All categories</option>
+          <option>Grant</option><option>Roadmap</option><option>Launch</option>
+          <option>Treasury</option><option>Partnership</option><option>Other</option>
+        </select>
+        <label class="visually-hidden" for="sort">Sort watchlist</label>
+        <select id="sort">
+          <option value="deadline">Sort: promised-by date</option>
+          <option value="newest">Sort: newest first</option>
+          <option value="project">Sort: project A to Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption class="visually-hidden">Registered promises and their latest verdicts</caption>
+        <thead>
+          <tr>
+            <th scope="col">Project</th>
+            <th scope="col">Promise</th>
+            <th scope="col">Promised by</th>
+            <th scope="col">Verdict</th>
+            <th scope="col">Check</th>
+          </tr>
+        </thead>
+        <tbody id="claim-rows"></tbody>
+      </table>
+      <p id="empty-state" class="empty" hidden>No claims match the current search and filters.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="create-heading">
+    <h2 id="create-heading">Register a promise</h2>
+    <form id="create-form">
+      <label>Project
+        <input name="project" maxlength="80" required placeholder="Aurora Grants">
+      </label>
+      <label>Category
+        <select name="category" required>
+          <option>Grant</option><option>Roadmap</option><option>Launch</option>
+          <option>Treasury</option><option>Partnership</option><option>Other</option>
+        </select>
+      </label>
+      <label>The promise, in their words where possible
+        <textarea name="promise" maxlength="600" rows="3" required placeholder="Round 4 grantees will be announced and paid within 30 days of the application deadline."></textarea>
+      </label>
+      <label>Source URL (where the promise was made)
+        <input name="sourceUrl" type="url" required placeholder="https://example.com/announcement">
+      </label>
+      <label>Evidence URL (where validators can check it)
+        <input name="evidenceUrl" type="url" required placeholder="https://example.com/results">
+      </label>
+      <label>Promised by
+        <input name="promisedBy" type="date" required>
+      </label>
+      <p class="hint">The promise text and source are fixed at registration, so the claim being judged cannot quietly change later. Evidence can be updated, which clears the old verdict until the claim is checked again.</p>
+      <button type="submit">Add to watchlist</button>
+      <p class="error" id="create-error" role="alert"></p>
+    </form>
+  </section>
+</main>
+
+<section class="card how" aria-labelledby="how-heading">
+  <h2 id="how-heading">How a check works</h2>
+  <ol>
+    <li>Anyone registers a public promise with its source page and an evidence page.</li>
+    <li>Anyone presses Check. In live mode that calls the contract on GenLayer Studionet.</li>
+    <li>Validators independently fetch both pages and judge whether the evidence confirms the promise, contradicts it, or cannot settle it.</li>
+    <li>The consensus verdict is recorded on the claim. Re-checking after new evidence appears updates it.</li>
+  </ol>
+</section>
+
+<footer>
+  <p>GrantWatch is a registry, not an accusation: CONTRADICTED means the public evidence does not match the recorded promise, and UNVERIFIABLE means validators could not settle it from public pages. Demo verdicts are simulated locally and labelled as such.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
